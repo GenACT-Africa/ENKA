@@ -11,6 +11,7 @@ import ContactsDirectory from './pages/ContactsDirectory';
 import DisputeResolution from './pages/DisputeResolution';
 import GovernanceDashboard from './pages/GovernanceDashboard';
 import GovernanceLog from './pages/GovernanceLog';
+import LandingPage from './pages/LandingPage';
 import SeasonHome from './pages/SeasonHome';
 import SeasonManager from './pages/SeasonManager';
 import TemplateManager from './pages/TemplateManager';
@@ -160,7 +161,13 @@ export default function App() {
   }
 
   if (!session) {
-    return <AuthScreen />;
+    return (
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/auth" element={<AuthScreen />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
   }
 
   if (profileLoading) {
