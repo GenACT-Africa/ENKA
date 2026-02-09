@@ -121,6 +121,7 @@ export default function LandingPage() {
   const [activePhase, setActivePhase] = useState('DIAGNOSTIC');
   const [contactForm, setContactForm] = useState({ firstName: '', email: '' });
   const [contactMessage, setContactMessage] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const valueTab = VALUE_TABS[activeValue];
   const phase = useMemo(() => PHASE_MODULES.find((item) => item.key === activePhase) || PHASE_MODULES[0], [activePhase]);
@@ -155,6 +156,33 @@ export default function LandingPage() {
           <Link className="btn btn-primary landing-login-btn" to="/auth">
             Dashboard Login
           </Link>
+
+          <button
+            type="button"
+            className="landing-mobile-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((current) => !current)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <div className={mobileMenuOpen ? 'landing-mobile-menu open' : 'landing-mobile-menu'}>
+            <a href="#about" onClick={() => setMobileMenuOpen(false)}>
+              About
+            </a>
+            <a href="#solutions" onClick={() => setMobileMenuOpen(false)}>
+              Solutions
+            </a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+              Contact
+            </a>
+            <Link className="btn btn-primary landing-mobile-login" to="/auth" onClick={() => setMobileMenuOpen(false)}>
+              Dashboard Login
+            </Link>
+          </div>
         </nav>
       </header>
 

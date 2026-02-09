@@ -40,10 +40,12 @@ export default function AuthScreen() {
     }
 
     if (mode === 'signup') {
+      const emailRedirectTo = typeof window !== 'undefined' ? `${window.location.origin}/` : undefined;
       const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
+          emailRedirectTo,
           data: {
             full_name: fullName.trim() || null,
             global_role: selectedRole

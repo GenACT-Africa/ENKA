@@ -611,6 +611,7 @@ th {
   align-items: center;
   gap: 14px;
   padding: 10px 14px;
+  position: relative;
 }
 
 .landing-brand {
@@ -642,6 +643,11 @@ th {
 
 .landing-login-btn {
   text-decoration: none;
+}
+
+.landing-mobile-menu-toggle,
+.landing-mobile-menu {
+  display: none;
 }
 
 .landing-section {
@@ -1318,6 +1324,90 @@ th {
 }
 
 @media (max-width: 760px) {
+  .landing-header-wrap {
+    padding: 8px;
+    top: 4px;
+  }
+
+  .landing-nav-pill {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    justify-items: stretch;
+    text-align: left;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+  }
+
+  .landing-nav-links,
+  .landing-login-btn {
+    display: none;
+  }
+
+  .landing-mobile-menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #d4ddd3;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .landing-mobile-menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 999px;
+    background: #204336;
+    transition: 140ms ease;
+  }
+
+  .landing-mobile-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(280px, calc(100vw - 22px));
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid #d4ddd3;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow);
+    z-index: 30;
+  }
+
+  .landing-mobile-menu.open {
+    display: grid;
+    gap: 6px;
+    animation: landingFade 180ms ease;
+  }
+
+  .landing-mobile-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #22342c;
+    background: #f7faf6;
+    border: 1px solid #e1e8df;
+  }
+
+  .landing-mobile-menu a:hover {
+    border-color: #b9d5c5;
+    background: #edf6f0;
+  }
+
+  .landing-mobile-login.btn {
+    margin-top: 4px;
+    text-align: center;
+    color: #fff;
+    background: var(--brand);
+  }
+
   .landing-section {
     padding: 32px 14px;
   }
